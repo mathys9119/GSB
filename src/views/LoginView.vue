@@ -14,6 +14,8 @@
 <script setup>
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { useGsbStore } from '../stores/gsbStore.js'
+const gsbStore = useGsbStore()
 
 const router = useRouter()
 const login = ref('')
@@ -24,20 +26,16 @@ const messageclasse = ref('')
 
 const getLogin = async() => {
     isVisible.value = true
-    
-    if (login.value === "aribiA" && mdp.value === "aaaa") {
-        message.value = "Succès"
-        messageclasse.value = "success-message"
-
-    } 
-    else {
-        message.value = "Erreur"
-        messageclasse.value = "error-message"
-    }
+    message.value = ''
+    messageclasse.value = ''
 
     try{
-        const data = await StorageEvent.loginVisiteur(login.value, mdp.value);
+        const data = await gsbStore.loginVisiteur(login.value, mdp.value);
         console.log(data);
+
+        message.value = 'Connexion réussie ! Redirection...'
+        messageclasse.value = 'success-message'
+
         setTimeout(() => {
             router.push({
                 name: 'AccueilParams',
@@ -51,6 +49,8 @@ const getLogin = async() => {
         return data
     } catch (error) {
         console.error("Erreur de connexion", error)
+        messageclasse.value = "erreur"
+        message.value = 'erreur'
         throw error
     }
 }
@@ -58,7 +58,7 @@ const getLogin = async() => {
 const loginVisiteur = async (login, mdp) => {
     try{
         const data = await dataService.getVisiteur(login, mdp);
-        
+        utilisateur.value = data;
         return data
     } catch (error) {
         console.error("Erreur de connexion", error)

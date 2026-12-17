@@ -6,6 +6,8 @@ const route = useRoute()
 
 const login = route.params.login
 const mdp = route.params.mdp
+//const data = await dataService.getVisiteur(login, mdp);
+//utilisateur.value = data;
 //const { data } = await getLogin()    <p>data : {{ data }}</p>
 
 
@@ -21,15 +23,13 @@ const mdp = route.params.mdp
 
 <style scoped></style>
 
-/**const loginVisiteur = async (login, mdp) => {
-    try{
-        const data = await store.loginVisiteur(login, mdp);
-        return data
-    } catch (error) {
-        console.error("Erreur de connexion", error)
-        throw error
-    }
-}*/
+/**
+const route = useRoute()
+const gsbStore = useGsbStore()
+
+const login = computed(() => route.params.login || gsbStore.utilisateur?.login || '')
+const utilisateur = computed(() => gsbStore.utilisateur)
+*/
 
     //function getLeVisiteur($login, $mdp){
     //    $req = "select "
